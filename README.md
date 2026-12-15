@@ -1,350 +1,331 @@
 # 🚰 WaterPay
 
-### Online Water Bill Payment Portal for a Municipal Corporation
+### Online Water Bill Payment Portal
 
-**A proposed digital platform for simpler water-bill payments, clearer payment records, and better municipal service monitoring.**
+WaterPay is a proposed online water bill payment portal for a municipal corporation. The system is intended to make water bill payments more convenient for citizens and provide ward officers with better visibility into collections and payment records.
 
-WaterPay is an academic software engineering project that proposes an online water-bill payment portal for a municipal corporation. Citizens would be able to view their quarterly water bills and pay online, while ward officers would have tools to monitor collections and identify unmatched payment records.
+The project is prepared as a **Software Engineering & Project Management** case study. The proposed solution works alongside the municipality's existing billing system by using exported billing data and an external payment gateway.
 
-<p align="center">
-  <strong>Software Engineering & Project Management</strong><br>
-  Case Study No. 140 · B.Tech CSE · Semester III
-</p>
-
-> **Project status:** The project documents define the requirements, architecture, schedule, testing approach, monitoring plan, and risk register. They do not establish that the portal has been implemented or launched. The 54 test cases are planned; test execution, actual milestone completion, and formal stakeholder sign-off are not yet recorded.
+> **Project status:** This repository contains the project documentation and proposed system design. The application has not yet been confirmed as implemented or launched. Test cases are planned and have not yet been executed.
 
 ---
 
-## 🌐 01. Project Overview
+## ✨ 1. Project Overview
 
-The case study describes a municipal corporation serving **2.4 lakh (2,40,000) water connections** on a quarterly billing cycle. Bills are currently delivered on paper and payments are made at ward offices. The existing billing system is approximately 15 years old and is maintained by an external vendor.
+The municipality currently relies on a legacy billing system maintained by an external vendor. WaterPay proposes a separate online portal through which citizens can view their water bills and make payments.
 
-The case study also reports accumulated arrears of **₹38 crore**. WaterPay proposes an online service that uses billing data exported from the existing system and connects to an external payment gateway.
+The portal is also intended to support ward-level monitoring and help identify payment records that do not match the billing records.
 
-### 🎯 Project Goal
+### 🎯 Project Objectives
 
-To make water-bill services more accessible to citizens and improve the corporation's visibility into payment collection and reconciliation.
-
-### 🏢 Intended Users
-
-- **Citizens:** View water bills, make online payments, and access receipts.
-- **Ward officers:** Monitor operational and collection information and review unmatched payment records.
+- Make water bill information easier for citizens to access.
+- Provide an online channel for water bill payments.
+- Display bill amounts, due dates, and outstanding arrears clearly.
+- Generate receipts for successful payments.
+- Support SMS-based e-bill notifications.
+- Give ward officers access to collection information.
+- Help identify unmatched payment records for reconciliation.
 
 ---
 
-## 📌 02. Business Context & Key Figures
+## 📊 2. Business Context
 
-| Parameter | Case study value |
+The case study identifies the following business context:
+
+| Item | Case Study Information |
 |---|---:|
 | Water connections | 2,40,000 |
 | Billing cycle | Quarterly |
-| Existing billing system | 15-year-old vendor-maintained system |
-| Current billing and payment mode | Paper bills and ward-office payments |
-| Accumulated arrears | ₹38 crore |
+| Outstanding arrears | ₹38 crore |
+| Age of legacy billing system | Approximately 15 years |
 | First-year arrears recovery target | 10% |
-| Target recovery amount | **₹3.8 crore** |
-| Delivery constraint | Within 14 weeks |
+| Target value | ₹3.8 crore |
+| Planned delivery period | 14 weeks |
 
-The first-year recovery target is calculated as:
-
-\[
-10\% \times ₹38\text{ crore} = ₹3.8\text{ crore}
-\]
-
-The ₹3.8 crore figure is a municipal business target, not a software feature or a guaranteed outcome of the project.
+The arrears recovery figure is a **business target**, not a guaranteed outcome or a software feature. Actual recovery would depend on citizen adoption, payment activity, and municipal processes.
 
 ---
 
-## ✨ 03. Key Features
+## 💡 3. Key Features
 
-| Feature | Description |
-|---|---|
-| 🧾 **Online Bill Viewing** | Display the bill amount, due date, and arrears recorded in the imported billing data. |
-| 💳 **Online Payment** | Initiate a payment and submit it to an external payment gateway. |
-| 🧾 **Payment Receipts** | Generate and display receipts after successful payments. |
-| 📱 **SMS E-Bills** | Send e-bills to citizens through SMS, subject to approved contact-data and notification arrangements. |
-| 📊 **Ward Officer Dashboard** | Provide ward officers with operational and collection information. |
-| 🔄 **Payment Reconciliation** | Identify unmatched payment records to support reconciliation. |
+### 👤 Citizen Features
 
----
+- **View water bills:** Access available bill information using the relevant water connection details.
+- **Check outstanding amounts:** View the bill amount, due date, and arrears displayed by the system.
+- **Pay bills online:** Initiate payment through an external payment gateway.
+- **View payment status:** See the recorded outcome of a payment attempt.
+- **Access receipts:** View a receipt after a successful payment.
+- **Receive e-bills:** Receive water bill notifications through SMS.
 
-## 🗂️ 04. Project Scope
+### 🏢 Ward Officer Features
 
-### ✅ In Scope
-
-- Import quarterly billing data from the existing vendor-maintained system.
-- Display bill amount, due date, and recorded arrears.
-- Support online payment initiation and gateway submission.
-- Record payment outcomes and update bill payment status.
-- Generate and display receipts for successful payments.
-- Send e-bills through SMS.
-- Provide a ward officer dashboard.
-- Identify unmatched payment records.
-
-### 🚫 Out of Scope
-
-- Replacing or decommissioning the existing legacy billing system.
-- Treating the arrears recovery target as a software requirement.
-- Introducing business rules or policies that are not specified in the case study or approved through stakeholder decisions.
+- **Collection dashboard:** Review available ward-level collection information.
+- **Payment monitoring:** Review payment records and their statuses.
+- **Reconciliation support:** Identify records where payment information does not match the corresponding billing information.
 
 ---
 
-## 🔄 05. System Workflow
+## 🔄 4. Proposed System Workflow
 
-The planned WaterPay workflow can be understood in four stages:
+The following steps describe the planned bill payment process:
 
-| Stage | Process | Description |
-|---|---|---|
-| 01 | **Billing Data Import** | Receive billing data exported from the existing vendor-maintained system. |
-| 02 | **Bill Viewing** | Retrieve imported bill records and display the amount, due date, and recorded arrears. |
-| 03 | **Payment Processing** | Submit payment requests to the external gateway and record the returned outcome. |
-| 04 | **Receipt & Reconciliation** | Generate receipts for successful payments and identify unmatched payment records. |
+1. The existing billing vendor exports the municipal billing data.
+2. WaterPay imports the exported records through the vendor data adapter.
+3. A citizen accesses the portal and views the available water bill details.
+4. The citizen chooses to make an online payment.
+5. WaterPay sends the payment request to the external payment gateway.
+6. The gateway returns the payment outcome.
+7. WaterPay records the outcome and updates the bill status.
+8. When payment is successful, the system makes the receipt available.
+9. Ward officers use the dashboard and reconciliation functions to review collection information and unmatched records.
 
-### 💳 View-and-Pay Flow
-
-1. The vendor provides a billing data export.
-2. WaterPay imports the records into its own bill store.
-3. A citizen requests to view a bill.
-4. `BillService` retrieves the bill details.
-5. The citizen initiates a payment.
-6. `PaymentService` submits the request through the `PaymentGateway` interface.
-7. WaterPay records the gateway outcome and updates the bill status.
-8. `ReceiptService` generates a receipt after a successful payment.
-
-The detailed interaction is documented in the UML sequence diagram. Timeout handling, retry limits, and other unspecified payment policies remain subject to stakeholder clarification.
+**Important:** Payment timeout handling, retry rules, and certain reconciliation rules remain subject to confirmation in the project requirements.
 
 ---
 
-## 🏗️ 06. Architecture & UML Design
+## 🏗️ 5. System Architecture
 
-The UML design divides WaterPay into focused modules to support **high cohesion and loose coupling**. The following is the documented design baseline, not a claim that these modules have already been implemented.
-
-### 🧩 Main Modules
+The proposed system separates responsibilities into modules. This makes the design easier to understand and keeps external integrations separate from the main application services.
 
 | Module | Responsibility |
 |---|---|
-| `VendorExportAdapter` | Imports billing records through the `BillingDataSource` interface. |
-| `BillService` | Retrieves bills for citizen display. |
-| `PaymentService` | Initiates payments, submits requests, and records payment outcomes. |
-| `ReceiptService` | Generates and displays receipts. |
-| `EBillNotifier` | Sends e-bills through SMS. |
-| `DashboardService` | Provides the ward officer dashboard. |
-| `ReconciliationService` | Identifies unmatched payment records. |
+| `VendorExportAdapter` | Imports billing data supplied by the existing vendor. |
+| `BillService` | Retrieves and provides bill information. |
+| `PaymentService` | Coordinates payment requests and records gateway outcomes. |
+| `ReceiptService` | Makes receipts available after successful payments. |
+| `EBillNotifier` | Supports SMS-based e-bill notifications. |
+| `DashboardService` | Provides information for the ward officer dashboard. |
+| `ReconciliationService` | Helps identify unmatched payment records. |
 
-### 🔗 Architecture Principles
+### 🔌 Key Interfaces
 
-- **Loose coupling:** Bill display reads from WaterPay's bill store rather than querying the legacy billing system directly.
-- **Adapter-based integration:** Vendor-specific export handling is isolated in `VendorExportAdapter`.
-- **Gateway abstraction:** Payment processing depends on the external `PaymentGateway` interface.
-- **High cohesion:** Each service has a focused responsibility.
-- **Entity ownership:** `Bill`, `Payment`, `Receipt`, and `WaterConnection` hold their respective data.
+- `BillingDataSource` — separates the application from the source of billing data.
+- `PaymentGateway` — separates payment processing logic from the external gateway provider.
 
-### 📐 UML Deliverables
+### 🧾 Main Data Entities
 
-The UML package includes:
+The design includes the following main entities:
 
-1. Use case diagram
-2. Class diagram
-3. Sequence diagram for “view and pay a water bill”
-4. Activity diagram
-5. Bill lifecycle state diagram
-6. Cohesion and coupling justification
+- `WaterConnection`
+- `Bill`
+- `Payment`
+- `Receipt`
 
-### 🔁 Bill Lifecycle
+### 🔖 Bill Payment States
 
-The documented bill states are:
+The proposed bill lifecycle includes these states:
 
 `Unpaid` → `PaymentPending` → `Paid`
 
-An unsuccessful gateway outcome moves the bill to `PaymentFailed`, leaving it unpaid. A subsequent payment attempt can return it to `PaymentPending`. Retry limits and timeout policies remain open for stakeholder confirmation.
+A payment attempt may also result in:
+
+`PaymentPending` → `PaymentFailed`
+
+The detailed retry and timeout policies are listed as open requirements and must be confirmed before implementation.
 
 ---
 
-## 📋 07. Requirements Engineering
+## 📌 6. Project Scope
 
-The Software Requirements Specification (SRS) establishes the requirements baseline.
+### ✅ Included in Scope
 
-| Requirement group | Coverage |
-|---|---|
-| Functional Requirements | 12 — FR-01 to FR-12 |
-| Non-Functional Requirements | 8 — NFR-01 to NFR-08 |
-| System Constraints | 7 — C-01 to C-07 |
-| Stakeholder Open Items | 9 — OI-01 to OI-09 |
+- Importing billing data from vendor exports.
+- Displaying water bill details.
+- Displaying due dates and outstanding arrears.
+- Processing online payments through an external gateway.
+- Recording payment outcomes and updating payment status.
+- Providing receipts after successful payments.
+- Sending SMS e-bill notifications.
+- Providing a ward officer dashboard.
+- Identifying unmatched payment records.
 
-The SRS covers vendor data import, bill display, payment processing, receipts, SMS e-bills, ward dashboards, and reconciliation.
+### 🚫 Outside the Current Scope
 
-It also includes:
-
-- MoSCoW requirement prioritisation.
-- A Requirement Traceability Matrix (RTM).
-- Measurable metrics for all eight non-functional requirements.
-
-**Open requirement note:** Numeric pass/fail thresholds for seven NFRs remain pending stakeholder confirmation under OI-09. The quarterly capacity figure of 2,40,000 connections is explicitly stated for NFR-04.
+- Replacing the municipality's existing legacy billing system.
+- Implementing business rules that have not been approved.
+- Treating unresolved requirements as confirmed system behaviour.
 
 ---
 
-## 🗓️ 08. Project Planning & Schedule
+## 📝 7. Requirements Engineering
 
-The baseline project plan contains seven activities and eight zero-duration milestones.
+The project requirements are organised into the following groups:
 
-### 📅 Activity Schedule
-
-| ID | Activity | Duration | Dependency |
-|---|---|---:|---|
-| T1 | Requirements | 2 weeks | — |
-| T2 | Vendor data export | 4 weeks | T1 |
-| T3 | Portal build | 6 weeks | T1 |
-| T4 | Payment gateway onboarding | 5 weeks | T1 |
-| T5 | Integration | 2 weeks | T2, T3, T4 |
-| T6 | Testing | 2 weeks | T5 |
-| T7 | Launch | 1 week | T6 |
-
-### 🛤️ Critical Path & Schedule Buffer
-
-**Critical path:** `T1 → T3 → T5 → T6 → T7`
-
-| Schedule measure | Baseline |
+| Requirement Group | Count |
 |---|---:|
-| Critical-path duration | 13 weeks |
-| Project deadline | 14 weeks |
-| Remaining schedule buffer | 1 week |
-| Vendor data export float (T2) | 2 weeks |
-| Gateway onboarding float (T4) | 1 week |
+| Functional Requirements (FR) | 12 |
+| Non-Functional Requirements (NFR) | 8 |
+| Constraints (C) | 7 |
+| Open Items (OI) | 9 |
 
-The project plan also includes a Work Breakdown Structure (WBS), dependency/network analysis, critical-path calculations, a Gantt chart, milestone definitions, and role-based resource allocation.
+The Software Requirements Specification uses **MoSCoW prioritisation** and a **Requirements Traceability Matrix (RTM)** to organise and track requirements.
+
+Some requirement details still need stakeholder confirmation. In particular, measurable pass/fail thresholds for several non-functional requirements remain open. The quarterly capacity context of 2,40,000 water connections is identified in the requirements documentation.
 
 ---
 
-## 🧪 09. Testing & Quality Assurance
+## 📅 8. Project Schedule
+
+The proposed project delivery window is **14 weeks**.
+
+| Task | Activity | Duration |
+|---|---|---:|
+| T1 | Requirements | 2 weeks |
+| T2 | Vendor export | 4 weeks |
+| T3 | Portal development | 6 weeks |
+| T4 | Payment gateway onboarding | 5 weeks |
+| T5 | Integration | 2 weeks |
+| T6 | Testing | 2 weeks |
+| T7 | Launch | 1 week |
+
+### Critical Path
+
+The planned critical path is:
+
+`T1 → T3 → T5 → T6 → T7`
+
+The baseline critical path is 13 weeks, leaving a planned one-week buffer within the 14-week delivery window. The vendor export and payment gateway onboarding activities have schedule float as documented in the project plan.
+
+**Schedule note:** These are baseline estimates. Actual milestone completion dates have not yet been recorded.
+
+---
+
+## 🧪 9. Testing & Quality Assurance
 
 The Software Testing Plan defines **54 planned test cases**.
 
-| Test group | Test case IDs | Planned cases |
-|---|---|---:|
-| Functional | TC-01 to TC-35 | 35 |
-| Non-Functional | TC-N01 to TC-N12 | 12 |
-| Integration | TC-101 to TC-107 | 7 |
-| **Total** | | **54** |
+| Test Category | Planned Test Cases |
+|---|---:|
+| Functional | 35 |
+| Non-functional | 12 |
+| Integration | 7 |
+| **Total** | **54** |
 
-### 🔍 Testing Techniques
+### Testing Techniques
 
-- **Boundary Value Analysis:** Check values around due-date and amount boundaries.
-- **Equivalence Partitioning:** Test representative bill, arrears, contact-data, and gateway-outcome classes.
-- **Decision Tables:** Structure arrears and penalty-rule scenarios once the relevant business rules are confirmed.
-- **Integration Testing:** Verify the end-to-end bill viewing and payment workflow.
-- **Regression Testing:** Check that changes do not break previously verified behaviour.
-- **Acceptance Testing:** Support stakeholder review before go-live approval.
+The planned approach includes:
 
-### 📏 Quality Measurements
+- Boundary Value Analysis
+- Equivalence Partitioning
+- Decision Table Testing
+- Integration Testing
+- Regression Testing
+- Acceptance Testing
 
-The testing plan defines methods for measuring:
+The plan also identifies quality measures such as defect tracking and Defect Removal Efficiency (DRE).
 
-- Defect Removal Efficiency (DRE).
-- Defect density.
-- Defect counts and severity.
-- Test execution progress.
-
-> **Testing status:** All 54 cases are planned. Actual test execution, results, defects, DRE, and defect density are not yet recorded.
+> **Testing status:** The test cases are planned, not executed. Test results, defect density, and DRE values have not yet been recorded. Some test thresholds and business rules require confirmation.
 
 ---
 
 ## ⚠️ 10. Risk Management
 
-The project risk register evaluates risks using:
+The project risk documentation identifies risks that may affect delivery and system quality.
 
-**Risk Exposure = Probability × Impact**
+| Risk | Potential Effect | Planned Response |
+|---|---|---|
+| Delay in vendor data export | May delay integration and the overall schedule. | Track vendor dependencies and follow up on export readiness. |
+| Incorrect bill amount display | May reduce citizen trust and lead to payment disputes. | Validate imported billing data and test bill calculations and displays against approved records. |
+| Low citizen adoption | May limit the use and expected benefits of the portal. | Plan citizen communication and clear usage guidance. |
+| Payment reconciliation errors | May create differences between payment and billing records. | Include reconciliation checks and monitor unmatched records. |
 
-Key identified risks include:
-
-- Delay in receiving the vendor data export.
-- Incorrect bill amounts displayed online.
-- Low citizen adoption of online services.
-- Payment reconciliation errors.
-
-The risk register includes probability-impact scoring, response strategies, owners, and RMMM planning for priority risks. Actual risk closure status is not recorded because project execution has not yet occurred.
+The risk register uses probability and impact to assess risk exposure and documents mitigation, monitoring, and response actions.
 
 ---
 
-## 📊 11. Monitoring & Control
+## 📈 11. Monitoring & Control
 
-The Monitoring & Control Report defines a weekly approach for comparing planned and actual project progress.
+The project monitoring and control report defines a weekly review approach. The planned review includes:
 
-The monitoring baseline covers:
-
-- Milestone completion from M1 to M8.
-- Planned versus actual schedule progress.
-- Schedule variance and corrective actions.
+- Planned work compared with actual progress.
+- Milestone status for M1–M8.
+- Schedule variance.
 - Test execution and defect status.
-- Open risks, issues, and decisions.
-- Approvals required at project stage transitions.
+- Current risks, issues, and decisions.
+- Required reviews and approvals.
 
-Actual milestone completion is marked **Not Yet Recorded** in the project report. The status template is intended to be updated as execution evidence becomes available.
+Actual milestone completion, project performance values, and stakeholder sign-offs are **not yet recorded**.
 
 ---
 
-## 📁 12. Project Documentation
+## 📂 12. Repository Structure
 
-The `waterpay/` project folder contains the following documentation deliverables:
+The project documentation is organised in the `waterpay/` folder.
+
+```text
+WaterPay/
+│
+├── README.md
+│
+└── waterpay/
+    ├── WaterPay_SRS.pdf
+    ├── WaterPay_UML_Package.pdf
+    ├── WaterPay_Software_Project_Plan.pdf
+    ├── WaterPay_Software_Testing_Plan.pdf
+    ├── WaterPay_Software_Project_Monitoring_&_Control_Report.pdf
+    └── WaterPay_Risk_Register_&_Closure_Note.pdf
+```
+
+### 📚 Document Guide
 
 | Document | Purpose |
 |---|---|
-| `WaterPay_SRS.pdf` | Scope, functional and non-functional requirements, constraints, open items, MoSCoW priorities, and traceability. |
-| `WaterPay_UML_Package.pdf` | UML diagrams and architecture design rationale. |
-| `WaterPay_Software_Project_Plan.pdf` | WBS, dependencies, critical path, Gantt chart, milestones, and resource allocation. |
-| `WaterPay_Software_Testing_Plan.pdf` | Testing strategy, planned test cases, test design techniques, and quality metrics. |
-| `WaterPay_Software_Project_Monitoring_&_Control_Report.pdf` | Weekly monitoring approach, schedule tracking, milestone baseline, and status reporting. |
-| `WaterPay_Risk_Register_&_Closure_Note.pdf` | Risk register, RMMM responses, closure assessment, and outstanding operational activities. |
-
-These documents form the detailed academic and engineering baseline for the WaterPay case study.
+| `WaterPay_SRS.pdf` | Defines the system requirements, priorities, constraints, and open items. |
+| `WaterPay_UML_Package.pdf` | Presents the proposed system structure and UML diagrams. |
+| `WaterPay_Software_Project_Plan.pdf` | Describes the project activities, schedule, dependencies, and milestones. |
+| `WaterPay_Software_Testing_Plan.pdf` | Defines the testing approach and planned test cases. |
+| `WaterPay_Software_Project_Monitoring_&_Control_Report.pdf` | Describes the planned project monitoring and control process. |
+| `WaterPay_Risk_Register_&_Closure_Note.pdf` | Records project risks, response plans, and closure-related notes. |
 
 ---
 
 ## 🚀 13. Current Status & Next Steps
 
-The documentation deliverables have been prepared. The project reports do not claim that a working portal has been implemented or deployed.
+The current deliverable is a **project documentation and design baseline**. The proposed portal is not represented as a completed or deployed application.
 
-### 📝 Outstanding Work
+### Completed Documentation Work
 
-1. Resolve or assign owners to stakeholder open items OI-01 to OI-09.
-2. Obtain and validate a production-representative vendor data export.
-3. Complete payment gateway onboarding and confirm reconciliation inputs.
-4. Implement the planned portal modules.
-5. Verify the integrated bill viewing and payment workflow.
-6. Execute the 54 planned test cases and record quality evidence.
-7. Obtain formal go-live approval.
-8. Launch the portal and complete operational handover.
+- Project requirements documentation.
+- Proposed architecture and UML design.
+- Project schedule and milestone planning.
+- Software testing strategy and planned test cases.
+- Risk register and response planning.
+- Project monitoring and control approach.
 
-The project baseline targets launch by the end of Week 13, within the 14-week deadline. Actual completion remains subject to execution and approval.
+### Next Steps
+
+1. Confirm the open requirements with the relevant stakeholders.
+2. Finalise payment gateway, vendor export, and reconciliation details.
+3. Implement the portal and its planned modules.
+4. Integrate the vendor billing data and external payment gateway.
+5. Execute the planned test cases and record results.
+6. Review project readiness and obtain the required approvals before launch.
 
 ---
 
-## 🎓 14. Project Information
+## 🎓 14. Project Details
 
-| Detail | Description |
+| Detail | Information |
 |---|---|
-| Project Name | WaterPay |
-| Case Study Number | 140 |
-| Subject | Software Engineering & Project Management |
-| Domain | Municipal Services / E-Governance |
-| Project Type | Online Water Bill Payment Portal |
-| Primary Users | Citizens and Ward Officers |
-| Academic Programme | B.Tech CSE, Semester III |
-| Institution | ITM Skills University, School of Future Tech |
+| **Project Name** | WaterPay |
+| **Case Study Number** | 140 |
+| **Subject** | Software Engineering & Project Management |
+| **Programme** | B.Tech Computer Science and Engineering |
+| **Semester** | III |
+| **Institution** | ITM Skills University |
+| **Project Domain** | Municipal Services / E-Governance |
+| **Project Type** | Online Water Bill Payment Portal |
+| **Planned Duration** | 14 Weeks |
 
-## 👩‍💻 Author
+### 👩‍💻 Author
 
 **Sanika Kangane**  
-B.Tech — Computer Science and Engineering  
+B.Tech Computer Science and Engineering  
 ITM Skills University
 
 ---
 
 <p align="center">
-
-## 🚰 WaterPay
-
-*Making municipal water-bill services more accessible, transparent, and manageable.*
-
-**Software Engineering & Project Management · Case Study No. 140**
-
+  <strong>🚰 WaterPay</strong><br><br>
+  <em>Simplifying municipal water bill payments.</em>
 </p>
